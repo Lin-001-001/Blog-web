@@ -1,0 +1,39 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Delete {{ target.get_username }} · Tim{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card delete-card">
+        <p class="eyebrow">Delete user</p>
+        <h1>Delete this account?</h1>
+        <p class="form-lead">
+            You are about to permanently delete <strong>{{ target.get_username }}</strong>{% if target.email %} ({{ target.email }}){% endif %}.
+            {% if posts %}
+                Their {{ posts|length }} post{{ posts|length|pluralize }} will be deleted too, together with any uploaded cover images.
+            {% else %}
+                They have not published any posts.
+            {% endif %}
+            Any application record on the review page is kept as history. This cannot be undone.
+        </p>
+
+        {% if posts %}
+            <ul class="delete-list">
+                {% for post in posts %}
+                    <li>
+                        <span class="status-chip status-rejected">Post</span>
+                        <span>{{ post.title }}</span>
+                        <span class="delete-list-date">{{ post.date_added|date:"j M Y" }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Yes, delete {{ target.get_username }}</button>
+            <a class="btn btn-ghost" href="{% url 'blogs:user_posts' pk=target.pk %}">Keep the account</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

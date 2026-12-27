@@ -1,0 +1,25 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Application sent · Tim{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="form-card auth-card">
+        <p class="eyebrow">Request sent</p>
+        <h1>Thanks, {{ application.username }}.</h1>
+        <p class="form-lead">
+            Your application is waiting for review. Tim sees it the next time he signs in as
+            the site owner, and once it is approved you can sign in with the username and
+            password you just chose.
+        </p>
+        <p class="status-line">
+            <span class="status-chip status-pending">Pending review</span>
+            <span class="status-note">sent {{ application.created_at|date:"j M Y, H:i" }}</span>
+        </p>
+        <div class="form-actions">
+            <a class="btn btn-primary" href="{% url 'blogs:home' %}">Back to the blog</a>
+            <a class="btn btn-ghost" href="{% url 'login' %}">Go to sign in</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

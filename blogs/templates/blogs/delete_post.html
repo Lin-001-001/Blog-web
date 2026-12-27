@@ -1,0 +1,25 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Delete “{{ post.title }}” · Tim{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card delete-card">
+        <p class="eyebrow">Delete post</p>
+        <h1>Delete this post?</h1>
+        <p class="form-lead">
+            You are about to permanently delete <strong>“{{ post.title }}”</strong>
+            (post #{{ post.pk }}), written by <strong>{{ post.owner.get_username }}</strong>.
+            {% if not is_owner %}You are acting as a superuser, so you can remove posts by any author. {% endif %}This cannot be undone, and the post will disappear from the homepage right away.
+        </p>
+
+        <blockquote class="delete-quote">{{ post.excerpt }}</blockquote>
+
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Yes, delete it</button>
+            <a class="btn btn-ghost" href="{% url 'blogs:detail' pk=post.pk %}">Keep it</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

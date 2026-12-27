@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tim · A student's notebook{% endblock %}</title>
+    <meta name="description" content="Tim's personal notebook on artificial intelligence, NumPy, Matplotlib and building for the web.">
+    <link rel="icon" type="image/png" href="{% static 'blogs/img/logo.png' %}">
+    <link rel="preload" href="{% static 'blogs/fonts/fraunces-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{% static 'blogs/fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'blogs/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <a class="brand" href="{% url 'blogs:home' %}" aria-label="Tim's blog home">
+                <img class="brand-mark" src="{% static 'blogs/img/logo.png' %}" alt="School of Artificial Intelligence, Shenzhen University logo" width="40" height="40">
+                <span class="brand-name">Tim</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="nav-link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}" href="{% url 'blogs:home' %}">Home</a>
+                <a class="nav-link{% if request.resolver_match.url_name == 'about' %} is-active{% endif %}" href="{% url 'blogs:about' %}">About</a>
+                {% if user.is_superuser %}
+                    <a class="nav-link{% if request.resolver_match.url_name == 'applications' %} is-active{% endif %}" href="{% url 'blogs:applications' %}">Review{% if pending_applications %}<span class="nav-badge" title="{{ pending_applications }} pending account application{{ pending_applications|pluralize }}">{{ pending_applications }}</span>{% endif %}</a>
+                    <a class="nav-link{% if request.resolver_match.url_name == 'manage_users' or request.resolver_match.url_name == 'user_posts' %} is-active{% endif %}" href="{% url 'blogs:manage_users' %}">Users</a>
+                {% endif %}
+                <span class="nav-divider" aria-hidden="true"></span>
+                {% if user.is_authenticated %}
+                    <a class="nav-cta" href="{% url 'blogs:new_post' %}"><span class="nav-cta-plus" aria-hidden="true">+</span> New post</a>
+                    <span class="nav-user">Signed in as <strong>{{ user.get_username }}</strong></span>
+                    <form class="nav-logout" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-link nav-button" type="submit">Sign out</button>
+                    </form>
+                {% else %}
+                    <a class="nav-link" href="{% url 'blogs:apply' %}">Apply</a>
+                    <a class="nav-cta nav-cta-ghost" href="{% url 'login' %}?next={{ request.path|urlencode }}">Sign in to write</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+            <ul class="messages" role="status">
+                {% for message in messages %}
+                    <li class="message {{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <main class="site-main">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>Tim &middot; A personal learning blog</p>
+            {% block footer_right %}{% endblock %}
+        </footer>
+    </div>
+</body>
+</html>

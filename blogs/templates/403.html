@@ -1,0 +1,20 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}403 · Not allowed · Tim{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <p class="error-code">403</p>
+    <h1>Only the author can edit this post.</h1>
+    <p class="error-text">
+        You are signed in, but this post belongs to someone else. Editing is reserved for
+        its author, and deleting is reserved for the author or a superuser, so the server
+        refused this request. The original post is unchanged. You can still read it &mdash;
+        or write a post of your own.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{% url 'blogs:home' %}">Back to all posts</a>
+        <a class="btn btn-ghost" href="{% url 'blogs:new_post' %}">Write my own post</a>
+    </div>
+</section>
+{% endblock %}

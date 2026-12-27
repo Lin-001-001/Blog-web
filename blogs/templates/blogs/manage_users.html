@@ -1,0 +1,70 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Users · Tim{% endblock %}
+
+{% block content %}
+<section class="review-page users-page">
+    <p class="eyebrow">Site owner</p>
+    <h1 class="review-title">People</h1>
+    <p class="review-lead">
+        Everyone who can sign in to this notebook. Open a person&rsquo;s posts to read or
+        delete them, or remove an account you no longer want here &mdash; its posts go with it.
+        Only each author can edit their own posts. You cannot delete the account you are signed
+        in with.
+    </p>
+
+    <p class="user-stats" aria-label="Account summary">
+        <span><strong>{{ total_users }}</strong> account{{ total_users|pluralize }}</span>
+        <span><strong>{{ total_superusers }}</strong> superuser{{ total_superusers|pluralize }}</span>
+        <span><strong>{{ total_posts }}</strong> post{{ total_posts|pluralize }}</span>
+    </p>
+
+    <form class="user-search" method="get" action="{% url 'blogs:manage_users' %}" role="search">
+        <input type="search" name="q" value="{{ query }}" aria-label="Search users by username or email" placeholder="Search by username or email">
+        <button class="btn btn-ghost btn-small" type="submit">Search</button>
+        {% if query %}<a class="user-search-clear" href="{% url 'blogs:manage_users' %}">Clear</a>{% endif %}
+    </form>
+
+    {% if users %}
+        <ul class="user-list">
+            {% for person in users %}
+                <li class="user-row">
+                    <span class="avatar" aria-hidden="true">{{ person.get_username|slice:":1"|upper }}</span>
+                    <div class="user-main">
+                        <p class="user-name-line">
+                            <span class="user-name">{{ person.get_username }}</span>
+                            {% if person == user %}<span class="you-chip">You</span>{% endif %}
+                            {% if person.is_superuser %}
+                                <span class="role-chip role-admin">Superuser</span>
+                            {% else %}
+                                <span class="role-chip">Member</span>
+                            {% endif %}
+                        </p>
+                        <p class="user-meta">
+                            {% if person.email %}{{ person.email }} &middot; {% endif %}joined {{ person.date_joined|date:"j M Y" }} &middot; {{ person.post_count }} post{{ person.post_count|pluralize }}
+                        </p>
+                    </div>
+                    <div class="user-actions">
+                        <a class="btn btn-ghost btn-small" href="{% url 'blogs:user_posts' pk=person.pk %}">View posts</a>
+                        {% if person == user %}
+                            <span class="user-self-note">Current account</span>
+                        {% else %}
+                            <a class="btn btn-danger-ghost btn-small" href="{% url 'blogs:delete_user' pk=person.pk %}">Delete</a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty-state review-empty">
+            <p class="empty-title">No users match &ldquo;{{ query }}&rdquo;.</p>
+            <p>Try a different username or email, or show everyone again.</p>
+            <a class="btn btn-ghost" href="{% url 'blogs:manage_users' %}">Show everyone</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block footer_right %}
+<p>{{ total_users }} account{{ total_users|pluralize }} &middot; superusers only</p>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Delete application record · Tim{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card delete-card">
+        <p class="eyebrow">Review history</p>
+        <h1>Delete this record?</h1>
+        <p class="form-lead">
+            You are about to remove the application record for
+            <strong>{{ application.username }}</strong>{% if application.email %} ({{ application.email }}){% endif %},
+            requested {{ application.created_at|date:"j M Y, H:i" }}.
+            {% if application.status == "approved" %}
+                This only tidies the review page: the account <strong>{{ application.username }}</strong>
+                and its posts stay untouched. To remove the account itself, open
+                <a href="{% url 'blogs:manage_users' %}">Users</a>.
+            {% else %}
+                The record will disappear from the review page for good.
+            {% endif %}
+        </p>
+
+        <p class="status-line">
+            <span class="status-chip {% if application.status == 'approved' %}status-approved{% elif application.status == 'rejected' %}status-rejected{% else %}status-pending{% endif %}">{{ application.get_status_display }}</span>
+            {% if application.decided_at %}
+                <span class="status-note">
+                    decided {{ application.decided_at|date:"j M Y, H:i" }}{% if application.decided_by %} by {{ application.decided_by.get_username }}{% endif %}
+                </span>
+            {% endif %}
+        </p>
+
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Yes, delete the record</button>
+            <a class="btn btn-ghost" href="{% url 'blogs:applications' %}">Keep it</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

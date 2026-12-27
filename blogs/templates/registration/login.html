@@ -1,0 +1,49 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Sign in · Tim{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="form-card auth-card">
+        <p class="eyebrow">Members</p>
+        <h1>Sign in</h1>
+        <p class="form-lead">
+            Signing in lets you publish new posts and edit the ones you wrote.
+            Reading needs no account at all.
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="field">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                <input type="text" name="username" id="{{ form.username.id_for_label }}"
+                       value="{{ form.username.value|default:'' }}" autocomplete="username" autofocus required>
+            </div>
+
+            <div class="field">
+                <label for="{{ form.password.id_for_label }}">Password</label>
+                <input type="password" name="password" id="{{ form.password.id_for_label }}"
+                       autocomplete="current-password" required>
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Sign in</button>
+                <a class="btn btn-ghost" href="{% url 'blogs:home' %}">Back to blog</a>
+            </div>
+        </form>
+
+        <p class="auth-alt">
+            New here? Reading needs no account. To publish, you can
+            <a href="{% url 'blogs:apply' %}">apply for an account</a> &mdash; Tim reviews
+            every request before it is approved.
+        </p>
+    </div>
+</section>
+{% endblock %}

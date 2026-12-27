@@ -1,0 +1,75 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Account applications · Tim{% endblock %}
+
+{% block content %}
+<section class="review-page">
+    <p class="eyebrow">Site owner</p>
+    <h1 class="review-title">Account applications</h1>
+    <p class="review-lead">
+        Visitors who ask for an account wait here. Approving creates their account with the
+        password they chose, so they can sign in right away; declining leaves nothing behind.
+        Old records can be deleted from the lists below without touching any account.
+    </p>
+
+    <div class="review-block">
+        <h2 class="review-heading">
+            Waiting for review
+            {% if pending %}<span class="review-count">{{ pending|length }}</span>{% endif %}
+        </h2>
+
+        {% for application in pending %}
+            <article class="application-card">
+                <header class="application-head">
+                    <div>
+                        <h3 class="application-name">{{ application.username }}</h3>
+                        <p class="application-meta">
+                            {% if application.email %}{{ application.email }} &middot; {% endif %}
+                            requested {{ application.created_at|date:"j M Y, H:i" }}
+                        </p>
+                    </div>
+                    <span class="status-chip status-pending">Pending</span>
+                </header>
+
+                {% if application.message %}
+                    <blockquote class="application-message">{{ application.message|linebreaksbr }}</blockquote>
+                {% endif %}
+
+                <form method="post" action="{% url 'blogs:decide_application' pk=application.pk %}" class="decision-form">
+                    {% csrf_token %}
+                    <button class="btn btn-primary" type="submit" name="action" value="approve">Approve &amp; create account</button>
+                    <button class="btn btn-danger-ghost" type="submit" name="action" value="reject">Decline</button>
+                    <a class="application-delete-link" href="{% url 'blogs:delete_application' pk=application.pk %}">Delete record</a>
+                </form>
+            </article>
+        {% empty %}
+            <div class="empty-state review-empty">
+                <p class="empty-title">Nothing waiting.</p>
+                <p>New requests show up here and as a badge next to <strong>Review</strong> in the header.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if reviewed %}
+        <div class="review-block">
+            <h2 class="review-heading">Recently decided</h2>
+            <ul class="reviewed-list">
+                {% for application in reviewed %}
+                    <li class="reviewed-row">
+                        <span class="reviewed-user">{{ application.username }}</span>
+                        <span class="status-chip {% if application.status == 'approved' %}status-approved{% else %}status-rejected{% endif %}">{{ application.get_status_display }}</span>
+                        <span class="reviewed-meta">
+                            {{ application.decided_at|date:"j M Y, H:i" }}{% if application.decided_by %} by {{ application.decided_by.get_username }}{% endif %}
+                        </span>
+                        <a class="reviewed-delete" href="{% url 'blogs:delete_application' pk=application.pk %}" aria-label="Delete the application record for {{ application.username }}">Delete</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block footer_right %}
+<p>{{ pending|length }} waiting &middot; reviewed by superusers only</p>
+{% endblock %}

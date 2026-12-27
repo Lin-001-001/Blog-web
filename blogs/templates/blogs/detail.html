@@ -1,0 +1,56 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block title %}{{ post.title }} · Tim{% endblock %}
+
+{% block content %}
+<article class="article-page">
+    <a class="back-link" href="{% url 'blogs:home' %}"><span aria-hidden="true">&larr;</span> All posts</a>
+
+    <header class="article-header">
+        <p class="post-meta-line">
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"j M Y" }}</time>
+            <span class="post-tag">{{ post.tag }}</span>
+        </p>
+        <h1 class="article-title">{{ post.title }}</h1>
+        <div class="article-byline">
+            <span class="avatar" aria-hidden="true">{{ post.owner.get_username|slice:":1"|upper }}</span>
+            <p>By <strong>{{ post.owner.get_username }}</strong> &middot; {{ post.date_added|date:"j M Y" }}</p>
+        </div>
+    </header>
+
+    {% if user.is_authenticated %}
+        {% if user == post.owner %}
+            <div class="owner-bar" role="group" aria-label="Author actions">
+                <p>You wrote this post &mdash; it&rsquo;s yours to edit or delete.</p>
+                <div class="owner-bar-actions">
+                    <a class="btn btn-primary" href="{% url 'blogs:edit_post' pk=post.pk %}">Edit post</a>
+                    <a class="btn btn-danger-ghost" href="{% url 'blogs:delete_post' pk=post.pk %}">Delete post</a>
+                </div>
+            </div>
+        {% elif user.is_superuser %}
+            <div class="owner-bar owner-bar-admin" role="group" aria-label="Superuser actions">
+                <p>Superuser mode &mdash; this post belongs to {{ post.owner.get_username }}. You can delete it; only the author can edit it.</p>
+                <div class="owner-bar-actions">
+                    <a class="btn btn-danger-ghost" href="{% url 'blogs:delete_post' pk=post.pk %}">Delete post</a>
+                </div>
+            </div>
+        {% endif %}
+    {% endif %}
+
+    <figure class="article-cover{% if post.image %} article-cover-upload{% endif %}">
+        <img src="{{ post.cover_url }}" alt="{{ post.cover_alt_text }}" width="1200" height="800">
+    </figure>
+
+    <div class="article-body">
+        {{ post.text|linebreaks }}
+    </div>
+
+    <footer class="article-footer">
+        <a class="btn btn-ghost" href="{% url 'blogs:home' %}"><span aria-hidden="true">&larr;</span> Back to all posts</a>
+        {% if user.is_authenticated %}
+            <a class="btn btn-primary" href="{% url 'blogs:new_post' %}"><span aria-hidden="true">+</span> New post</a>
+        {% endif %}
+    </footer>
+</article>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Posts by {{ owner.get_username }} · Tim{% endblock %}
+
+{% block content %}
+<section class="review-page users-page">
+    <a class="back-link" href="{% url 'blogs:manage_users' %}"><span aria-hidden="true">&larr;</span> All users</a>
+
+    <header class="user-posts-header">
+        <span class="avatar avatar-lg" aria-hidden="true">{{ owner.get_username|slice:":1"|upper }}</span>
+        <div>
+            <p class="eyebrow">
+                {% if owner.is_superuser %}Superuser{% else %}Member{% endif %}
+                &middot; joined {{ owner.date_joined|date:"j M Y" }}
+            </p>
+            <h1 class="review-title">Posts by {{ owner.get_username }}</h1>
+            <p class="user-posts-meta">
+                {% if owner.email %}{{ owner.email }} &middot; {% endif %}{{ post_count }} post{{ post_count|pluralize }}, newest first
+            </p>
+        </div>
+    </header>
+
+    {% if posts %}
+        <ul class="user-post-list">
+            {% for post in posts %}
+                <li class="user-post-row">
+                    <a class="user-post-thumb" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                        <img src="{{ post.cover_url }}" alt="" width="180" height="120" loading="lazy">
+                    </a>
+                    <div class="user-post-main">
+                        <p class="post-meta-line">
+                            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"j M Y" }}</time>
+                            <span class="post-tag">{{ post.tag }}</span>
+                        </p>
+                        <h2 class="user-post-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+                        <p class="user-post-excerpt">{{ post.excerpt }}</p>
+                        <div class="user-post-actions">
+                            <a class="btn btn-ghost btn-small" href="{{ post.get_absolute_url }}">Read</a>
+                            {% if post.owner == user %}
+                                <a class="btn btn-primary btn-small" href="{% url 'blogs:edit_post' pk=post.pk %}">Edit</a>
+                            {% endif %}
+                            <a class="btn btn-danger-ghost btn-small" href="{% url 'blogs:delete_post' pk=post.pk %}">Delete</a>
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty-state review-empty">
+            <p class="empty-title">No posts yet.</p>
+            <p>{{ owner.get_username }} hasn&rsquo;t published anything on this blog.</p>
+            <a class="btn btn-ghost" href="{% url 'blogs:manage_users' %}">Back to users</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block footer_right %}
+<p>{{ owner.get_username }} &middot; {{ post_count }} post{{ post_count|pluralize }}</p>
+{% endblock %}

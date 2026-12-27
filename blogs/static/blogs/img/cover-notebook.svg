@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="An open notebook with a sprig of leaves">
+<rect width="1200" height="800" fill="#f5f1e6"/>
+<circle cx="530" cy="400" r="292" fill="#ebe5d4"/>
+<g transform="rotate(-3 522 400)">
+<rect x="297" y="218" width="470" height="386" rx="22" fill="#d3cbb8"/>
+<rect x="287" y="208" width="470" height="386" rx="22" fill="#fdfbf5" stroke="#ded8c8" stroke-width="2"/>
+<line x1="522" y1="208" x2="522" y2="594" stroke="#e4decf" stroke-width="2"/>
+<rect x="317" y="250" width="150" height="18" rx="9" fill="#3f7d5c"/>
+<rect x="317" y="298" width="170" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="317" y="324" width="162" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="317" y="350" width="124" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="317" y="396" width="118" height="10" rx="5" fill="#cf7f4a"/>
+<rect x="317" y="432" width="172" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="317" y="458" width="142" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="547" y="254" width="152" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="547" y="280" width="162" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="547" y="306" width="120" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="547" y="332" width="150" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="547" y="396" width="160" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="547" y="422" width="140" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="547" y="448" width="158" height="10" rx="5" fill="#e5dfd0"/>
+<rect x="676" y="566" width="26" height="68" rx="4" fill="#cf7f4a"/>
+</g>
+<g transform="translate(878 172) scale(1) rotate(5)">
+
+  <path d="M52 330 C 34 250, 40 160, 108 34" fill="none" stroke="#7d9078" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="52" cy="286" rx="36" ry="19" fill="#8fa489" transform="rotate(-28 52 286)"/>
+  <ellipse cx="36" cy="222" rx="38" ry="20" fill="#7f977c" transform="rotate(-52 36 222)"/>
+  <ellipse cx="84" cy="184" rx="36" ry="18" fill="#8fa489" transform="rotate(22 84 184)"/>
+  <ellipse cx="48" cy="132" rx="36" ry="19" fill="#7f977c" transform="rotate(-40 48 132)"/>
+  <ellipse cx="100" cy="98" rx="34" ry="17" fill="#8fa489" transform="rotate(16 100 98)"/>
+  <ellipse cx="108" cy="34" rx="28" ry="14" fill="#7f977c" transform="rotate(42 108 34)"/>
+
+</g>
+</svg>

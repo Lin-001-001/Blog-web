@@ -1,0 +1,82 @@
+{% extends "blogs/base.html" %}
+{% load static %}
+
+{% block title %}Tim · A student's notebook{% endblock %}
+
+{% block content %}
+<section class="intro">
+    <div class="intro-copy">
+        <p class="kicker">A student&rsquo;s notebook</p>
+        <h1 class="intro-title">Hi, I&rsquo;m Tim.</h1>
+        <p class="intro-lead">
+            I&rsquo;m learning Python, and sharing my projects here.
+        </p>
+        <div class="intro-actions">
+            {% if user.is_authenticated %}
+                <a class="btn btn-primary" href="{% url 'blogs:new_post' %}"><span aria-hidden="true">+</span> New post</a>
+                <span class="intro-hint">Signed in as <strong>{{ user.get_username }}</strong> &mdash; your own posts show Edit and Delete buttons below; superusers can also delete anyone&rsquo;s post.</span>
+            {% else %}
+                <a class="btn btn-primary" href="{% url 'login' %}?next={% url 'blogs:new_post' %}">Write a post</a>
+                <span class="intro-hint">Reading is open to everyone. Sign in to publish.</span>
+            {% endif %}
+        </div>
+    </div>
+    <svg class="intro-sprig" viewBox="0 0 90 150" aria-hidden="true" focusable="false">
+        <path d="M46 146 C 34 112, 34 70, 62 14" fill="none" stroke="#7d9078" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="46" cy="126" rx="21" ry="10" fill="#8fa489" transform="rotate(-24 46 126)"/>
+        <ellipse cx="30" cy="102" rx="21" ry="10" fill="#7f977c" transform="rotate(-52 30 102)"/>
+        <ellipse cx="58" cy="86" rx="20" ry="9.5" fill="#8fa489" transform="rotate(26 58 86)"/>
+        <ellipse cx="34" cy="62" rx="20" ry="10" fill="#7f977c" transform="rotate(-36 34 62)"/>
+        <ellipse cx="64" cy="46" rx="19" ry="9" fill="#8fa489" transform="rotate(30 64 46)"/>
+        <ellipse cx="66" cy="16" rx="15" ry="7.5" fill="#7f977c" transform="rotate(44 66 16)"/>
+    </svg>
+</section>
+
+<section class="post-grid" id="posts" aria-label="All posts, newest first">
+    {% for post in posts %}
+        <article class="post-card">
+            <a class="post-cover" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ post.cover_url }}" alt="" width="1200" height="800" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            </a>
+            <div class="post-card-body">
+                <p class="post-meta-line">
+                    <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"j M Y" }}</time>
+                    <span class="post-tag">{{ post.tag }}</span>
+                </p>
+                <h2 class="post-card-title">
+                    <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                </h2>
+                <p class="post-card-excerpt">{{ post.excerpt }}</p>
+                <div class="post-card-foot">
+                    <a class="read-link" href="{{ post.get_absolute_url }}">Read the post <span class="read-arrow" aria-hidden="true">&#8599;</span></a>
+                    <span class="post-author">by {{ post.owner.get_username }}</span>
+                </div>
+                {% if user.is_authenticated %}
+                    {% if user == post.owner or user.is_superuser %}
+                        <div class="card-actions">
+                            {% if user == post.owner %}
+                                <a class="btn btn-primary btn-small" href="{% url 'blogs:edit_post' pk=post.pk %}">Edit post</a>
+                            {% endif %}
+                            <a class="btn btn-danger-ghost btn-small" href="{% url 'blogs:delete_post' pk=post.pk %}">Delete</a>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <p class="empty-title">No posts yet.</p>
+            <p>Write the first one &mdash; it will appear here right away.</p>
+            {% if user.is_authenticated %}
+                <a class="btn btn-primary" href="{% url 'blogs:new_post' %}"><span aria-hidden="true">+</span> New post</a>
+            {% else %}
+                <a class="btn btn-primary" href="{% url 'login' %}?next={% url 'blogs:new_post' %}">Write a post</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}
+
+{% block footer_right %}
+<p>{{ posts|length }} post{{ posts|length|pluralize }} &middot; Newest first</p>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}404 · Page not found · Tim{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <p class="error-code">404</p>
+    <h1>That page could not be found.</h1>
+    <p class="error-text">
+        The post may have been removed, or the address might have a typo.
+        Head back to the homepage to see every post that is still here.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{% url 'blogs:home' %}">Back to all posts</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}About · Tim{% endblock %}
+
+{% block content %}
+<section class="about-page">
+    <p class="kicker">About</p>
+    <h1 class="intro-title">A small notebook, kept in public.</h1>
+    <p class="about-lead">
+        I&rsquo;m Tim, a student at the School of Artificial Intelligence, Shenzhen
+        University. This site is where I write down what I&rsquo;m learning &mdash;
+        mostly by rebuilding things from scratch and then explaining what surprised me.
+    </p>
+
+    <div class="about-section">
+        <h2>What&rsquo;s inside</h2>
+        <div>
+            <p>
+                <strong>Project 01 &middot; NumPy.</strong> The image tower of OpenCLIP
+                ViT-B/32 rebuilt with nothing but arrays: one 224&times;224 image becomes
+                49 patches, then 50 tokens, and finally a 512-number output token.
+            </p>
+            <p>
+                <strong>Project 02 &middot; Matplotlib.</strong> Logistic regression and a
+                random forest on the iris dataset, drawn as decision regions, probability
+                panels, a 3D boundary and a replay of 301 training epochs.
+            </p>
+            <p>
+                <strong>This site.</strong> A small Django blog: public pages for reading,
+                visitor accounts that Tim approves by hand, an optional cover image on every
+                post, and editing that belongs to the author alone.
+            </p>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h2>How it works</h2>
+        <div>
+            <p>
+                Reading needs no account. To write, apply from the sign-in page &mdash; the
+                request waits until Tim, the site owner, approves or declines it. Approved
+                accounts can publish posts, attach one cover image if they like, and edit or
+                delete what they wrote.
+            </p>
+            <p>
+                When you are signed in as the author, <strong>Edit post</strong> and
+                <strong>Delete</strong> buttons appear on your post cards and at the top of
+                the article page. Anyone else who tries to edit is refused, and the stored
+                post stays untouched. The site owner is the one exception for deleting: a
+                superuser can delete any author&rsquo;s post, but editing always belongs to
+                the author. Deleting asks for confirmation first and removes the post for
+                good.
+            </p>
+            <p>
+                The owner also keeps the front door tidy. The <strong>Review</strong> page
+                approves or declines account requests and lets old records be deleted, and
+                the <strong>Users</strong> page lists every account, opens all posts by one
+                person and can remove an account together with its posts. The account you
+                are signed in with is protected from deletion.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block footer_right %}
+<p>School of Artificial Intelligence &middot; Shenzhen University</p>
+{% endblock %}

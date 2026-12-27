@@ -1,0 +1,59 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}New post · Tim{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow">Write</p>
+        <h1>Publish a new post</h1>
+        <p class="form-lead">
+            Signed in as <strong>{{ user.get_username }}</strong>. This post will be saved with
+            you as its author, and it will appear on the public homepage as soon as you publish.
+        </p>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="field {% if form.title.errors %}field-error{% endif %}">
+                <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.title.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="field {% if form.text.errors %}field-error{% endif %}">
+                <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+                {{ form.text }}
+                {% if form.text.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.text.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="field {% if form.image.errors %}field-error{% endif %}">
+                <label for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+                {{ form.image }}
+                {% if form.image.help_text %}<p class="field-help">{{ form.image.help_text }}</p>{% endif %}
+                {% if form.image.errors %}
+                    <ul class="errorlist">
+                        {% for error in form.image.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Publish post</button>
+                <a class="btn btn-ghost" href="{% url 'blogs:home' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

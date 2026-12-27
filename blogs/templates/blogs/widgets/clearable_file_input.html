@@ -1,0 +1,16 @@
+{% if widget.is_initial %}
+<div class="file-current">
+    <span class="file-label">{{ widget.initial_text }}</span>
+    <a href="{{ widget.value.url }}">{{ widget.value }}</a>
+    {% if not widget.required %}
+        <label class="file-clear" for="{{ widget.checkbox_id }}">
+            <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"{% if widget.attrs.disabled %} disabled{% endif %}>
+            {{ widget.clear_checkbox_label }}
+        </label>
+    {% endif %}
+</div>
+{% endif %}
+<div class="file-change">
+    {% if widget.is_initial %}<span class="file-label">{{ widget.input_text }}</span>{% endif %}
+    <input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>
+</div>
